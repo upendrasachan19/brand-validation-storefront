@@ -89,7 +89,9 @@ export default function ProductDetail({ line }: { line: LineId }) {
   }
 
   const cta = isAtelier
-    ? brand.ctaLabel
+    ? fit === 'custom'
+      ? 'Reserve Custom Fit'
+      : brand.ctaLabel
     : product.category === 'combos'
       ? 'Reserve Combo'
       : product.category === 'sarongs'
@@ -129,20 +131,34 @@ export default function ProductDetail({ line }: { line: LineId }) {
   return (
     <div className={'min-h-screen font-sans font-light ' + theme.page}>
       <header className={'sticky top-0 z-30 border-b backdrop-blur ' + theme.header}>
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
-          <Link to={'/' + line} className={theme.display + ' text-lg tracking-[0.28em]'}>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4 lg:px-12">
+          <Link
+            to={'/' + line}
+            className={theme.display + ' whitespace-nowrap text-[15px] tracking-[0.16em] min-[380px]:tracking-[0.2em] sm:text-lg sm:tracking-[0.28em]'}
+          >
             {brand.name}
           </Link>
-          <Link to={'/' + line + '#collection'} className="text-xs uppercase tracking-[0.2em] opacity-75 hover:opacity-100">
-            ← Back to collection
+          <Link
+            to={'/' + line + '#collection'}
+            aria-label="Back to collection"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap text-[11px] uppercase tracking-[0.16em] opacity-75 hover:opacity-100 sm:text-xs sm:tracking-[0.2em]"
+          >
+            <span aria-hidden="true">←</span>
+            <span className="sm:hidden">Collection</span>
+            <span className="hidden sm:inline">Back to collection</span>
           </Link>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-10 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:py-14">
+      <main className="mx-auto grid max-w-7xl gap-5 px-4 pb-28 pt-0 sm:gap-10 sm:px-8 sm:py-8 md:pb-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16 lg:px-12 lg:py-14">
         {/* Gallery */}
-        <section aria-label="Product images">
-          <div className={'relative mx-auto aspect-[3/4] w-full max-w-[620px] overflow-hidden ' + theme.frame}>
+        <section aria-label="Product images" className="min-w-0">
+          <div
+            className={
+              'relative -mx-4 aspect-[3/4] overflow-hidden sm:mx-auto sm:w-full sm:max-w-[620px] ' +
+              (isAtelier ? 'sm:rounded-none bg-[#eae0d2]' : 'sm:rounded-2xl bg-[#f2ece4]')
+            }
+          >
             <img
               key={shownSrc}
               src={shownSrc}
@@ -160,8 +176,42 @@ export default function ProductDetail({ line }: { line: LineId }) {
             )}
           </div>
 
+          {/* Mobile: size-model pills directly under the full-bleed image */}
+          <div className="mt-3 sm:hidden" data-mobile-model-switcher>
+            <div className="flex items-center gap-2">
+              <span className="shrink-0 text-[10px] uppercase tracking-[0.2em] opacity-60">See it on</span>
+              <div className="grid flex-1 grid-cols-3 gap-1.5" role="radiogroup" aria-label="Size model">
+                {MODEL_SIZES.map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    role="radio"
+                    aria-checked={model === m}
+                    onClick={() => chooseModel(m)}
+                    className={
+                      'min-h-11 whitespace-nowrap border px-1 text-[11px] uppercase tracking-[0.1em] transition ' +
+                      theme.pill +
+                      ' ' +
+                      (model === m ? theme.pillOn : theme.pillOff)
+                    }
+                  >
+                    {MODEL_SIZE_LABEL[m]}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="mt-2 text-xs opacity-75">
+              {shownModel ? MODEL_STATS[shownModel] : 'Studio size-model shots for this piece are coming soon.'}
+            </p>
+            {missingSelected && shownModel && (
+              <p className="mt-1 text-[11px] opacity-60">
+                The {MODEL_SIZE_LABEL[model]} model shot for this piece is coming soon. Currently showing our {MODEL_SIZE_LABEL[shownModel]} model.
+              </p>
+            )}
+          </div>
+
           {available.length > 1 && (
-            <div className="mx-auto mt-3 flex max-w-[620px] gap-3">
+            <div className="mx-auto mt-3 hidden max-w-[620px] gap-3 sm:flex">
               {available.map((m) => (
                 <button
                   key={m}
@@ -178,16 +228,16 @@ export default function ProductDetail({ line }: { line: LineId }) {
         </section>
 
         {/* Details */}
-        <section>
+        <section className="min-w-0">
           <p className={'text-[11px] uppercase tracking-[0.26em] ' + theme.accent}>
             {isAtelier ? 'Atelier · Nº ' + String(index + 1).padStart(2, '0') : brand.eyebrow}
           </p>
-          <h1 className={'mt-3 ' + theme.display + ' text-4xl font-normal leading-[1.08] sm:text-5xl'}>{product.name}</h1>
-          <p className={'mt-3 ' + theme.display + ' text-2xl'}>{formatINR(product.price)}</p>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed opacity-75">{product.description}</p>
+          <h1 className={'mt-2 ' + theme.display + ' text-[1.9rem] font-normal leading-[1.1] sm:mt-3 sm:text-5xl'}>{product.name}</h1>
+          <p className={'mt-2 ' + theme.display + ' text-2xl'}>{formatINR(product.price)}</p>
+          <p className="mt-3 max-w-xl text-[15px] leading-relaxed opacity-75 sm:mt-4">{product.description}</p>
 
-          {/* Size model switcher */}
-          <div className={'mt-8 border-t pt-6 ' + theme.rule}>
+          {/* Size model switcher (desktop; mobile shows it under the image) */}
+          <div className={'mt-8 hidden border-t pt-6 sm:block ' + theme.rule}>
             <p className="text-[11px] uppercase tracking-[0.22em] opacity-70">See it on</p>
             <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Size model">
               {MODEL_SIZES.map((m) => (
@@ -215,7 +265,7 @@ export default function ProductDetail({ line }: { line: LineId }) {
           </div>
 
           {/* Size / fit selection */}
-          <div className={'mt-8 border-t pt-6 ' + theme.rule}>
+          <div className={'mt-5 border-t pt-5 sm:mt-8 sm:pt-6 ' + theme.rule}>
             {isAtelier && (
               <div className="mb-4 grid grid-cols-2 border border-[#1c1917]/15" role="tablist" aria-label="Fit type">
                 {(['standard', 'custom'] as const).map((f) => (
@@ -225,7 +275,7 @@ export default function ProductDetail({ line }: { line: LineId }) {
                     role="tab"
                     aria-selected={fit === f}
                     onClick={() => setFit(f)}
-                    className={'px-2 py-2.5 text-[10px] uppercase tracking-[0.2em] transition ' + (fit === f ? 'bg-[#14110f] text-[#f6f2eb]' : 'text-[#1c1917]/65 hover:text-[#a88952]')}
+                    className={'min-h-11 px-2 py-2.5 text-[10px] uppercase tracking-[0.2em] transition ' + (fit === f ? 'bg-[#14110f] text-[#f6f2eb]' : 'text-[#1c1917]/65 hover:text-[#a88952]')}
                   >
                     {f === 'standard' ? 'Standard size' : 'Custom-fit atelier'}
                   </button>
@@ -235,7 +285,7 @@ export default function ProductDetail({ line }: { line: LineId }) {
             {fit === 'standard' ? (
               <>
                 <p className="text-[11px] uppercase tracking-[0.22em] opacity-70">Select your size</p>
-                <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Your size">
+                <div className="mt-3 grid grid-cols-6 gap-2 sm:flex sm:flex-wrap" role="radiogroup" aria-label="Your size">
                   {brand.sizes.map((s) => (
                     <button
                       key={s}
@@ -246,7 +296,7 @@ export default function ProductDetail({ line }: { line: LineId }) {
                         setSize(s)
                         setModel(modelGroup(s))
                       }}
-                      className={'h-10 min-w-11 border px-3 text-xs transition ' + theme.pill + ' ' + (size === s ? theme.pillOn : theme.pillOff)}
+                      className={'min-h-11 min-w-11 border px-2 text-sm transition sm:px-3 sm:text-xs ' + theme.pill + ' ' + (size === s ? theme.pillOn : theme.pillOff)}
                     >
                       {s}
                     </button>
@@ -263,7 +313,14 @@ export default function ProductDetail({ line }: { line: LineId }) {
               type="button"
               onClick={reserve}
               data-pdp-cta
-              className={'mt-6 w-full px-6 py-4 text-[11px] font-medium uppercase transition ' + theme.cta}
+              className={'mt-6 hidden w-full px-6 py-4 text-[11px] font-medium uppercase transition md:block ' + theme.cta}
+            >
+              {cta}
+            </button>
+            <button
+              type="button"
+              onClick={reserve}
+              className={'mt-6 min-h-12 w-full px-6 py-4 text-[11px] font-medium uppercase transition md:hidden ' + theme.cta}
             >
               {cta}
             </button>
@@ -276,45 +333,51 @@ export default function ProductDetail({ line }: { line: LineId }) {
 
           {/* Fabric / lining / construction */}
           {product.details && (
-            <div className={'mt-8 border-t pt-6 ' + theme.rule}>
-              <h2 className={theme.display + ' text-2xl'}>Fabric & construction</h2>
-              <dl className="mt-4 grid gap-3 text-sm">
-                <div className="grid grid-cols-[110px_1fr] gap-3">
+            <details className={'group mt-6 border-t sm:mt-8 ' + theme.rule} open>
+              <summary className={theme.display + ' flex min-h-12 cursor-pointer list-none items-center justify-between py-3 text-2xl [&::-webkit-details-marker]:hidden'}>
+                Fabric & construction
+                <span aria-hidden="true" className="text-xl opacity-50 transition group-open:rotate-45">+</span>
+              </summary>
+              <dl className="grid gap-3 pb-5 text-sm">
+                <div className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-3">
                   <dt className="uppercase tracking-[0.16em] text-xs opacity-60 pt-0.5">Fabric</dt>
-                  <dd>{product.details.fabric}</dd>
+                  <dd className="min-w-0">{product.details.fabric}</dd>
                 </div>
-                <div className="grid grid-cols-[110px_1fr] gap-3">
+                <div className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-3">
                   <dt className="uppercase tracking-[0.16em] text-xs opacity-60 pt-0.5">Lining</dt>
-                  <dd>{product.details.lining}</dd>
+                  <dd className="min-w-0">{product.details.lining}</dd>
                 </div>
-                <div className="grid grid-cols-[110px_1fr] gap-3">
+                <div className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-3">
                   <dt className="uppercase tracking-[0.16em] text-xs opacity-60 pt-0.5">Construction</dt>
                   <dd>
-                    <ul className="list-disc space-y-1 pl-4">
+                    <ul className="list-inside list-disc space-y-1 marker:opacity-60">
                       {product.details.construction.map((c) => (
                         <li key={c}>{c}</li>
                       ))}
                     </ul>
                   </dd>
                 </div>
-                <div className="grid grid-cols-[110px_1fr] gap-3">
+                <div className="grid gap-1 sm:grid-cols-[110px_1fr] sm:gap-3">
                   <dt className="uppercase tracking-[0.16em] text-xs opacity-60 pt-0.5">Care</dt>
-                  <dd>{product.details.care}</dd>
+                  <dd className="min-w-0">{product.details.care}</dd>
                 </div>
               </dl>
-            </div>
+            </details>
           )}
 
           {/* Size chart */}
-          <div className={'mt-8 border-t pt-6 ' + theme.rule}>
-            <h2 className={theme.display + ' text-2xl'}>Size chart</h2>
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full min-w-[420px] border-collapse text-left text-sm">
+          <details className={'group border-t ' + theme.rule} open>
+            <summary className={theme.display + ' flex min-h-12 cursor-pointer list-none items-center justify-between py-3 text-2xl [&::-webkit-details-marker]:hidden'}>
+              Size chart
+              <span aria-hidden="true" className="text-xl opacity-50 transition group-open:rotate-45">+</span>
+            </summary>
+            <div className="max-w-full overflow-x-auto pb-1">
+              <table className="w-full table-fixed border-collapse text-left text-[13px] sm:text-sm">
                 <thead>
                   <tr className={'border-b ' + theme.rule}>
-                    <th className="py-2 pr-3 text-xs font-medium uppercase tracking-[0.14em] opacity-60">Size</th>
+                    <th className="w-[30%] py-2 pr-1 text-[10px] font-medium uppercase tracking-[0.08em] opacity-60 sm:w-[22%] sm:pr-3 sm:text-xs sm:tracking-[0.14em]">Size</th>
                     {chart.columns.map((c) => (
-                      <th key={c} className="py-2 pr-3 text-xs font-medium uppercase tracking-[0.14em]">
+                      <th key={c} className="py-2 pr-1 text-center text-xs font-medium uppercase tracking-[0.08em] sm:pr-3 sm:text-left sm:tracking-[0.14em]">
                         {c}
                       </th>
                     ))}
@@ -323,9 +386,9 @@ export default function ProductDetail({ line }: { line: LineId }) {
                 <tbody>
                   {chart.rows.map((r) => (
                     <tr key={r.label} className={'border-b ' + theme.rule}>
-                      <td className="py-2 pr-3 text-xs uppercase tracking-[0.12em] opacity-70">{r.label}</td>
+                      <td className="py-2 pr-1 text-[10px] uppercase tracking-[0.06em] opacity-70 sm:pr-3 sm:text-xs sm:tracking-[0.12em]">{r.label}</td>
                       {r.values.map((v, i) => (
-                        <td key={i} className="py-2 pr-3">
+                        <td key={i} className="py-2 pr-1 text-center sm:pr-3 sm:text-left">
                           {v}
                         </td>
                       ))}
@@ -334,8 +397,8 @@ export default function ProductDetail({ line }: { line: LineId }) {
                 </tbody>
               </table>
             </div>
-            <p className="mt-3 text-xs opacity-60">{chart.note}</p>
-          </div>
+            <p className="mt-3 pb-5 text-xs opacity-60">{chart.note}</p>
+          </details>
 
           {/* Custom-fit measurements (Atelier) */}
           {isAtelier && (
@@ -360,9 +423,9 @@ export default function ProductDetail({ line }: { line: LineId }) {
 
       {/* More from the line */}
       <section className={'border-t ' + theme.rule}>
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-7xl px-4 py-10 pb-28 sm:px-8 sm:py-14 md:pb-14 lg:px-12">
           <h2 className={theme.display + ' text-3xl'}>More from {brand.name}</h2>
-          <div className="mt-6 grid grid-cols-2 gap-5 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
             {others.map((p) => (
               <Link key={p.id} to={'/' + line + '/product/' + p.id} className="group block">
                 <div className={'aspect-[3/4] overflow-hidden ' + theme.frame}>
@@ -375,6 +438,32 @@ export default function ProductDetail({ line }: { line: LineId }) {
           </div>
         </div>
       </section>
+
+      {/* Sticky mobile reserve bar */}
+      <div
+        data-sticky-reserve
+        className={
+          'fixed inset-x-0 bottom-0 z-40 border-t px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur md:hidden ' +
+          (isAtelier ? 'border-[#a88952]/40 bg-[#f6f2eb]/95' : 'border-[#2f3a2f]/10 bg-[#faf7f2]/95')
+        }
+      >
+        <div className="flex items-center gap-3">
+          <div className="shrink-0">
+            <p className={theme.display + ' text-xl leading-none'}>{formatINR(product.price)}</p>
+            <p className="mt-1 text-[10px] uppercase tracking-[0.14em] opacity-60">
+              {fit === 'custom' ? 'Custom fit' : 'Size ' + size}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={reserve}
+            data-sticky-cta
+            className={'min-h-12 flex-1 px-4 py-3.5 text-[11px] font-medium uppercase transition ' + theme.cta}
+          >
+            {cta}
+          </button>
+        </div>
+      </div>
 
       {selection && <WaitlistModal brand={brand} selection={selection} onClose={() => setSelection(null)} />}
     </div>

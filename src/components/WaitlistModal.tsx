@@ -36,7 +36,8 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
     document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    inputRef.current?.focus()
+    // Avoid popping the keyboard (and iOS zoom/scroll jumps) the moment the sheet opens on touch devices.
+    if (window.matchMedia('(pointer: fine)').matches) inputRef.current?.focus()
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prev
@@ -104,18 +105,22 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative w-full max-w-lg overflow-hidden shadow-2xl animate-fade-up ${isAtelier ? 'rounded-none' : 'rounded-t-3xl sm:rounded-3xl'} ${panel}`}
+        className={`relative max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain shadow-2xl animate-sheet-up sm:animate-fade-up rounded-t-2xl ${isAtelier ? 'sm:rounded-none' : 'sm:rounded-3xl'} ${panel}`}
       >
+        {/* Mobile bottom-sheet grab handle */}
+        <div aria-hidden="true" className="sticky top-0 z-10 flex justify-center pt-2.5 sm:hidden">
+          <span className="h-1 w-10 rounded-full bg-current opacity-20" />
+        </div>
         <div className="grid grid-cols-[112px_1fr] sm:grid-cols-[150px_1fr]">
-          <div className="relative hidden min-h-full xs:block sm:block">
+          <div className="relative hidden min-h-full sm:block">
             <img src={selection.product.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
           </div>
-          <div className="col-span-2 p-6 sm:col-span-1 sm:p-8">
+          <div className="col-span-2 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 sm:col-span-1 sm:p-8">
             <button
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="absolute right-4 top-3 text-2xl leading-none opacity-60 transition hover:opacity-100"
+              className="absolute right-2 top-2 flex h-11 w-11 items-center justify-center text-2xl leading-none opacity-60 transition hover:opacity-100 sm:right-3 sm:top-2"
             >
               ×
             </button>
@@ -134,13 +139,18 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
             ) : (
               <>
                 <p className={`eyebrow ${accentText}`}>{isAtelier ? 'By invitation' : 'Early access'}</p>
-                <h2 id={titleId} className="mt-2 font-serif text-3xl leading-tight">
+                <h2 id={titleId} className="mt-2 pr-8 font-serif text-[1.75rem] leading-tight sm:text-3xl">
                   {brand.modalTitle}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed opacity-75">{brand.modalBody}</p>
 
-                <div className="mt-4 flex items-center justify-between gap-3 border-y border-current/10 py-3 text-sm">
-                  <div>
+                <div className="mt-4 flex items-center gap-3 border-y border-current/10 py-3 text-sm">
+                  <img
+                    src={selection.product.image}
+                    alt=""
+                    className={`h-14 w-11 shrink-0 object-cover object-top sm:hidden ${isAtelier ? '' : 'rounded-md'}`}
+                  />
+                  <div className="min-w-0 flex-1">
                     <p className="font-medium leading-snug">{selection.product.name}</p>
                     <p className="mt-0.5 text-xs opacity-65">
                       {selection.fit === 'custom' ? 'Custom fit' : `Size ${selection.size}`}
@@ -162,7 +172,7 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
                             aria-label={`${f} in inches`}
                             value={measurements[f] ?? ''}
                             onChange={(e) => setMeasurements((m) => ({ ...m, [f]: e.target.value }))}
-                            className={`w-full border bg-transparent px-3 py-2 text-sm outline-none ${inputBorder}`}
+                            className={`w-full border bg-transparent px-3 py-2.5 text-base outline-none ${inputBorder}`}
                           />
                         ))}
                       </div>
@@ -178,7 +188,7 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
                       ref={inputRef}
                       id="whatsapp"
                       type="tel"
-                      inputMode="numeric"
+                      inputMode="tel"
                       autoComplete="tel-national"
                       placeholder="98765 43210"
                       value={phone}
@@ -192,7 +202,7 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className={`mt-4 w-full px-6 py-3.5 text-xs uppercase tracking-[0.22em] transition disabled:opacity-60 ${accentBtn}`}
+                    className={`mt-4 min-h-12 w-full px-6 py-3.5 text-xs uppercase tracking-[0.22em] transition disabled:opacity-60 ${accentBtn}`}
                   >
                     {submitting ? 'Reserving…' : isAtelier ? 'Request Private Access' : 'Join the First Drop'}
                   </button>

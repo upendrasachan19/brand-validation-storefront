@@ -30,16 +30,32 @@ function AtelierCard({
           loading={index < 3 ? 'eager' : 'lazy'}
           className="h-full w-full object-cover object-top transition duration-[900ms] ease-out group-hover:scale-[1.025]"
         />
-        <span className="absolute left-0 top-0 bg-[#14110f] px-3 py-1.5 text-[10px] tracking-[0.3em] text-[#c9b48c]">Nº {number}</span>
+        <span className="absolute left-0 top-0 bg-[#14110f] px-2 py-1 text-[9px] tracking-[0.24em] text-[#c9b48c] sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.3em]">Nº {number}</span>
         {product.badge && (
-          <span className="absolute bottom-0 right-0 bg-[#a88952] px-3 py-1.5 text-[10px] uppercase tracking-[0.26em] text-white">
+          <span className="absolute bottom-0 right-0 max-w-full truncate bg-[#a88952] px-2 py-1 text-[9px] uppercase tracking-[0.18em] text-white sm:px-3 sm:py-1.5 sm:text-[10px] sm:tracking-[0.26em]">
             {product.badge}
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col border-t border-[#a88952]/50 pt-5">
-        <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-1 flex-col border-t border-[#a88952]/50 pt-2.5 sm:pt-5">
+        {/* Mobile: compact 2-col card — title + price, tap through to the product page */}
+        <div className="flex flex-1 flex-col sm:hidden">
+          <h3 className="line-clamp-2 min-h-[2.3rem] font-serif text-[1.05rem] font-normal leading-[1.15rem] text-[#1c1917]">
+            <Link to={'/atelier/product/' + product.id}>{product.name}</Link>
+          </h3>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <p className="font-serif text-[1.05rem] text-[#1c1917]">{formatINR(product.price)}</p>
+            <Link
+              to={'/atelier/product/' + product.id}
+              className="inline-flex min-h-8 items-center border border-[#1c1917]/25 px-2.5 text-[9px] uppercase tracking-[0.2em] text-[#1c1917]"
+            >
+              View
+            </Link>
+          </div>
+        </div>
+
+        <div className="hidden items-baseline justify-between gap-4 sm:flex">
           <h3 className="line-clamp-2 min-h-[3.6rem] font-serif text-[1.45rem] font-normal leading-[1.15] text-[#1c1917]">
             <Link to={'/atelier/product/' + product.id} className="hover:text-[#a88952]">
               {product.name}
@@ -47,9 +63,9 @@ function AtelierCard({
           </h3>
           <p className="shrink-0 font-serif text-xl text-[#1c1917]">{formatINR(product.price)}</p>
         </div>
-        <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm font-light leading-relaxed text-[#1c1917]/60">{product.description}</p>
+        <p className="mt-1 hidden line-clamp-2 min-h-[2.5rem] text-sm font-light leading-relaxed text-[#1c1917]/60 sm:block">{product.description}</p>
 
-        <div className="mt-auto pt-5">
+        <div className="mt-auto hidden pt-5 sm:block">
           <div className="grid grid-cols-2 border border-[#1c1917]/15" role="tablist" aria-label="Fit type">
             {(['standard', 'custom'] as const).map((f) => (
               <button
@@ -119,22 +135,23 @@ export default function AtelierStorefront() {
     <div className="min-h-screen bg-[#f6f2eb] font-sans font-light text-[#1c1917]">
       {/* Dark editorial opening */}
       <div className="bg-[#14110f] text-[#f6f2eb]">
-        <div className="border-b border-[#a88952]/25 px-4 py-2 text-center text-[10px] uppercase tracking-[0.34em] text-[#c9b48c]">
-          Private first drop · Made to measure · Pan-India & worldwide
+        <div className="border-b border-[#a88952]/25 px-3 py-2 text-center text-[9px] uppercase tracking-[0.2em] text-[#c9b48c] sm:px-4 sm:text-[10px] sm:tracking-[0.34em]">
+          <span className="sm:hidden">Private first drop · Made to measure</span>
+          <span className="hidden sm:inline">Private first drop · Made to measure · Pan-India & worldwide</span>
         </div>
         <header className="border-b border-[#a88952]/25">
-          <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center px-5 py-5 sm:px-8 md:grid-cols-3 lg:px-12">
+          <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 py-3.5 sm:px-8 sm:py-5 md:grid-cols-3 lg:px-12">
             <nav className="hidden gap-8 text-[10px] uppercase tracking-[0.3em] text-[#f6f2eb]/70 md:flex">
               <a href="#collection" className="hover:text-[#c9b48c]">The edit</a>
               <a href="#atelier" className="hover:text-[#c9b48c]">The atelier</a>
             </nav>
-            <Link to="/atelier" className="font-serif text-xl tracking-[0.26em] md:text-center md:text-2xl">
+            <Link to="/atelier" className="whitespace-nowrap font-serif text-[15px] tracking-[0.14em] min-[380px]:text-base min-[380px]:tracking-[0.18em] sm:text-xl sm:tracking-[0.26em] md:text-center md:text-2xl">
               {brand.name}
             </Link>
             <div className="flex justify-end">
               <a
                 href="#collection"
-                className="border border-[#a88952] px-4 py-2 text-[10px] uppercase tracking-[0.28em] text-[#c9b48c] transition hover:bg-[#a88952] hover:text-[#14110f]"
+                className="whitespace-nowrap border border-[#a88952] px-3 py-1.5 text-[9px] uppercase tracking-[0.2em] text-[#c9b48c] transition hover:bg-[#a88952] hover:text-[#14110f] sm:px-4 sm:py-2 sm:text-[10px] sm:tracking-[0.28em]"
               >
                 Request access
               </a>
@@ -143,20 +160,20 @@ export default function AtelierStorefront() {
         </header>
 
         {/* Asymmetric split lookbook hero */}
-        <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-16 pt-12 sm:px-8 md:grid-cols-12 md:gap-8 md:pb-24 md:pt-20 lg:px-12">
+        <section className="mx-auto grid max-w-7xl gap-6 px-4 pb-8 pt-7 sm:px-8 sm:gap-10 sm:pb-16 sm:pt-12 md:grid-cols-12 md:gap-8 md:pb-24 md:pt-20 lg:px-12">
           <div className="flex flex-col justify-center md:col-span-6 lg:col-span-5 animate-fade-up">
-            <p className="text-[10px] uppercase tracking-[0.4em] text-[#a88952]">{brand.eyebrow}</p>
-            <h1 className="mt-7 font-serif text-[3rem] font-normal leading-[0.98] sm:text-6xl lg:text-[4.75rem]">
+            <p className="text-[10px] uppercase tracking-[0.32em] text-[#a88952] sm:tracking-[0.4em]">{brand.eyebrow}</p>
+            <h1 className="mt-3 font-serif text-[2.6rem] font-normal leading-[0.98] sm:mt-7 sm:text-6xl lg:text-[4.75rem]">
               {brand.heroTitle}
               <br />
               <em className="italic text-[#c9b48c]">{brand.heroAccent}</em>
             </h1>
-            <div className="mt-8 h-px w-24 bg-[#a88952]" />
-            <p className="mt-8 max-w-md text-[15px] font-light leading-relaxed text-[#f6f2eb]/70">{brand.heroBody}</p>
-            <div className="mt-10 flex flex-wrap items-center gap-6">
+            <div className="mt-4 h-px w-16 bg-[#a88952] sm:mt-8 sm:w-24" />
+            <p className="mt-4 max-w-md text-[14px] font-light leading-relaxed text-[#f6f2eb]/70 sm:mt-8 sm:text-[15px]">{brand.heroBody}</p>
+            <div className="mt-5 flex flex-wrap items-center gap-5 sm:mt-10 sm:gap-6">
               <a
                 href="#collection"
-                className="border border-[#f6f2eb] px-8 py-4 text-[10px] uppercase tracking-[0.32em] transition hover:border-[#a88952] hover:bg-[#a88952] hover:text-[#14110f]"
+                className="border border-[#f6f2eb] px-6 py-3 text-[10px] uppercase tracking-[0.28em] transition hover:border-[#a88952] hover:bg-[#a88952] hover:text-[#14110f] sm:px-8 sm:py-4 sm:tracking-[0.32em]"
               >
                 View the edit
               </a>
@@ -164,7 +181,21 @@ export default function AtelierStorefront() {
             </div>
           </div>
 
-          <div className="relative md:col-span-6 md:col-start-7 lg:col-span-6 lg:col-start-7 animate-fade-up" style={{ animationDelay: '120ms' }}>
+          {/* Mobile: compact two-look strip so the hero still shows product without pushing the edit down */}
+          <div className="grid grid-cols-[1.15fr_1fr] gap-2 md:hidden" data-mobile-hero-strip>
+            <img
+              src={brand.heroImage}
+              alt={brand.heroImageAlt}
+              className="aspect-[4/5] w-full object-cover object-top"
+            />
+            <img
+              src={`${base}images/atelier-1.jpg`}
+              alt="Model wearing a sculpted mirror-work strappy blouse"
+              className="aspect-[4/5] w-full border border-[#a88952]/40 object-cover object-top"
+            />
+          </div>
+
+          <div className="relative hidden md:col-span-6 md:col-start-7 md:block lg:col-span-6 lg:col-start-7 animate-fade-up" style={{ animationDelay: '120ms' }}>
             <div className="grid grid-cols-12 items-end gap-4">
               <div className="col-span-8 col-start-5">
                 <img
@@ -190,18 +221,18 @@ export default function AtelierStorefront() {
       </div>
 
       {/* Alabaster gallery */}
-      <section id="collection" className="mx-auto max-w-7xl scroll-mt-6 px-5 pb-24 pt-20 sm:px-8 lg:px-12 lg:pt-28">
-        <div className="grid gap-6 border-b border-[#a88952]/40 pb-8 md:grid-cols-12 md:items-end">
+      <section id="collection" className="mx-auto max-w-7xl scroll-mt-4 px-4 pb-16 pt-8 sm:px-8 sm:pb-24 sm:pt-20 lg:px-12 lg:pt-28">
+        <div className="grid gap-3 border-b border-[#a88952]/40 pb-5 sm:gap-6 sm:pb-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">
-            <p className="text-[10px] uppercase tracking-[0.4em] text-[#a88952]">The first drop · Six pieces</p>
-            <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">The Couture Edit</h2>
+            <p className="text-[10px] uppercase tracking-[0.32em] text-[#a88952] sm:tracking-[0.4em]">The first drop · Six pieces</p>
+            <h2 className="mt-2 font-serif text-[2rem] leading-tight sm:mt-4 sm:text-5xl">The Couture Edit</h2>
           </div>
-          <p className="text-sm font-light leading-relaxed text-[#1c1917]/65 md:col-span-5 md:text-right">
+          <p className="text-[13px] font-light leading-relaxed text-[#1c1917]/65 sm:text-sm md:col-span-5 md:text-right">
             Choose a standard size or the Custom-Fit Atelier on each piece, then reserve your place on the private list.
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-10">
+        <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-7 sm:mt-14 sm:gap-x-8 sm:gap-y-16 lg:grid-cols-3 lg:gap-x-10">
           {brand.products.map((p, i) => (
             <AtelierCard key={p.id} product={p} index={i} sizes={brand.sizes} onReserve={handleReserve} onSizeChosen={handleSizeChosen} />
           ))}
