@@ -7,6 +7,7 @@
  */
 
 export type LineId = 'resort' | 'atelier'
+export type ResortCategory = 'combos' | 'bikinis' | 'sarongs'
 
 export interface Product {
   id: string
@@ -17,6 +18,7 @@ export interface Product {
   description: string
   badge?: string
   hero?: boolean
+  category?: ResortCategory
 }
 
 export interface BrandConfig {
@@ -54,8 +56,8 @@ export const resortBrand: BrandConfig = {
   heroAccent: 'salt air.',
   heroBody:
     'Crochet-lace and scalloped bikinis with sheer wrap sarongs, designed as easy resort sets. Join the first drop list to get early access before launch.',
-  heroImage: img('resort-terracotta-combo.jpg'),
-  heroImageAlt: 'Terracotta scallop-lace bikini with a sheer sarong on a sunlit poolside ledge',
+  heroImage: img('resort-5.jpg'),
+  heroImageAlt: 'Model in a sunset coral draped halter top on a whitewashed balcony overlooking the sea',
   priceRange: '₹499 – ₹999',
   sizes: ['XS', 'S', 'M', 'L', 'XL'],
   reassurance: ['Fully lined', 'Removable pads', 'Adjustable tie-up fit', 'Resort & poolside wear'],
@@ -70,9 +72,10 @@ export const resortBrand: BrandConfig = {
       id: 'resort-ivory-crochet-tie',
       name: 'Ivory Crochet-Lace Tie Bikini Set',
       price: 849,
-      image: img('resort-ivory-crochet.jpg'),
-      imageAlt: 'Ivory crochet-lace tie bikini set on sand-coloured linen',
+      image: img('resort-1.jpg'),
+      imageAlt: 'Model in an ivory crochet-lace resort look on a sunlit coastal villa terrace',
       description: 'Hand-look crochet lace with adjustable tie straps and side ties.',
+      category: 'bikinis',
     },
     {
       id: 'resort-terracotta-scallop-combo',
@@ -83,32 +86,36 @@ export const resortBrand: BrandConfig = {
       description: 'Scalloped lace bikini paired with a matching sheer sarong.',
       badge: 'Bestseller · Hero Combo',
       hero: true,
+      category: 'combos',
     },
     {
       id: 'resort-olive-wrap-tie',
       name: 'Olive Wrap-Tie Resort Bikini',
       price: 799,
-      image: img('resort-sarong-coastal.jpg'),
-      imageAlt: 'Olive and sand toned sheer fabric draped over a coastal lounger',
+      image: img('resort-3.jpg'),
+      imageAlt: 'Model in an olive wrap-tie top on a sandy beach',
       description: 'Soft olive tones with a flattering wrap-tie silhouette.',
+      category: 'bikinis',
     },
     {
       id: 'resort-noir-strappy-combo',
       name: 'Noir Strappy Lace Poolside Bikini + Matching Sarong',
       price: 999,
-      image: img('resort-terracotta-combo.jpg'),
-      imageAlt: 'Lace bikini and matching sheer sarong styled poolside',
+      image: img('resort-ivory-crochet.jpg'),
+      imageAlt: 'Ivory crochet-lace tie bikini set styled flat on linen',
       description: 'Strappy lace bikini with a matching sarong for evening poolside looks.',
       badge: 'Hero Combo',
       hero: true,
+      category: 'combos',
     },
     {
       id: 'resort-sunset-drape-halter',
       name: 'Sunset Drape Halter Bikini',
       price: 899,
-      image: img('resort-ivory-crochet.jpg'),
-      imageAlt: 'Lace bikini top styled flat with resort accessories',
+      image: img('resort-5.jpg'),
+      imageAlt: 'Model in a sunset coral draped halter top by the sea',
       description: 'Draped halter neckline with a warm, sunlit palette.',
+      category: 'bikinis',
     },
     {
       id: 'resort-coastal-sheer-sarong',
@@ -117,6 +124,7 @@ export const resortBrand: BrandConfig = {
       image: img('resort-sarong-coastal.jpg'),
       imageAlt: 'Sheer wrap sarong flowing over a wooden lounger by the sea',
       description: 'Lightweight sheer wrap that pairs with every set in the collection.',
+      category: 'sarongs',
     },
   ],
 }
@@ -131,8 +139,8 @@ export const atelierBrand: BrandConfig = {
   heroAccent: 'cut to you.',
   heroBody:
     'Sculpted mirror-work blouses, boned ethnic corsets and pre-draped saree pairings, handcrafted to your exact fit. Request private access to the first drop.',
-  heroImage: img('atelier-champagne-saree.jpg'),
-  heroImageAlt: 'Champagne corset with a pre-draped organza saree on a dress form',
+  heroImage: img('atelier-5.jpg'),
+  heroImageAlt: 'Model wearing a champagne couture corset with a pre-draped organza saree',
   priceRange: '₹3,500 – ₹14,500',
   sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   reassurance: [
@@ -152,40 +160,40 @@ export const atelierBrand: BrandConfig = {
       id: 'atelier-mirror-work-strappy',
       name: 'Sculpted Mirror-Work Strappy Blouse',
       price: 3800,
-      image: img('atelier-mirror-blouse.jpg'),
-      imageAlt: 'Mirror-work strappy blouse on a dress form',
+      image: img('atelier-1.jpg'),
+      imageAlt: 'Model wearing a sculpted mirror-work strappy blouse with an ivory saree drape',
       description: 'Hand-set mirrors on a sculpted strappy bodice.',
     },
     {
       id: 'atelier-off-shoulder-raw-silk',
       name: 'Off-Shoulder Raw Silk Statement Blouse',
       price: 4200,
-      image: img('atelier-mirror-blouse.jpg'),
-      imageAlt: 'Statement blouse displayed on a dress form in a warm studio',
+      image: img('atelier-2.jpg'),
+      imageAlt: 'Model wearing an off-shoulder rust raw silk blouse with a saree drape',
       description: 'Structured raw silk with a clean off-shoulder line.',
     },
     {
       id: 'atelier-ivory-boned-corset',
       name: 'Ivory Boned Couture Ethnic Corset',
       price: 7500,
-      image: img('atelier-ivory-corset.jpg'),
-      imageAlt: 'Ivory boned couture corset on a dress form',
+      image: img('atelier-3.jpg'),
+      imageAlt: 'Model wearing an ivory boned couture corset with a flowing skirt',
       description: 'Full boning, couture finishing and a sculpted waist.',
     },
     {
       id: 'atelier-midnight-velvet-zari',
       name: 'Midnight Velvet & Zari Designer Corset',
       price: 8900,
-      image: img('atelier-ivory-corset.jpg'),
-      imageAlt: 'Structured boned corset with couture detailing',
+      image: img('atelier-4.jpg'),
+      imageAlt: 'Model wearing a midnight velvet corset with gold zari embroidery',
       description: 'Deep velvet with hand-worked zari detailing.',
     },
     {
       id: 'atelier-champagne-corset-saree',
       name: 'Champagne Corset + Pre-Draped Organza Saree Set',
       price: 14500,
-      image: img('atelier-champagne-saree.jpg'),
-      imageAlt: 'Champagne corset paired with a pre-draped organza saree',
+      image: img('atelier-5.jpg'),
+      imageAlt: 'Model wearing a champagne corset paired with a pre-draped organza saree',
       description: 'A complete occasion pairing: boned corset with a pre-draped organza saree.',
       badge: 'Hero Pairing',
       hero: true,
@@ -194,8 +202,8 @@ export const atelierBrand: BrandConfig = {
       id: 'atelier-backless-tie-blouse',
       name: 'Backless Tie-Detail Handcrafted Blouse',
       price: 3500,
-      image: img('atelier-mirror-blouse.jpg'),
-      imageAlt: 'Handcrafted blouse on a dress form',
+      image: img('atelier-6.jpg'),
+      imageAlt: 'Model wearing a backless tie-detail emerald blouse with a saree drape',
       description: 'An open back finished with delicate tie details.',
     },
   ],

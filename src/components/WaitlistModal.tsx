@@ -89,7 +89,7 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
     : 'bg-sand text-olive'
   const accentBtn = isAtelier
     ? 'bg-espresso text-alabaster hover:bg-gold'
-    : 'bg-terracotta text-white hover:bg-terracotta-dark'
+    : 'rounded-full bg-[#c4623d] text-white hover:bg-[#a84f2f]'
   const accentText = isAtelier ? 'text-gold' : 'text-terracotta'
   const inputBorder = isAtelier ? 'border-espresso/20 focus:border-gold' : 'border-olive/20 focus:border-terracotta'
 
@@ -104,7 +104,7 @@ export default function WaitlistModal({ brand, selection, onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`relative w-full max-w-lg overflow-hidden rounded-t-2xl shadow-2xl animate-fade-up sm:rounded-sm ${panel}`}
+        className={`relative w-full max-w-lg overflow-hidden shadow-2xl animate-fade-up ${isAtelier ? 'rounded-none' : 'rounded-t-3xl sm:rounded-3xl'} ${panel}`}
       >
         <div className="grid grid-cols-[112px_1fr] sm:grid-cols-[150px_1fr]">
           <div className="relative hidden min-h-full xs:block sm:block">
