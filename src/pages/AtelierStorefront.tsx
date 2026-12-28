@@ -23,7 +23,7 @@ function AtelierCard({
 
   return (
     <article data-card className="group flex h-full flex-col animate-fade-up" style={{ animationDelay: `${index * 70}ms` }}>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-none bg-[#ece5da]">
+      <Link to={'/atelier/product/' + product.id} aria-label={'View ' + product.name} className="relative block aspect-[3/4] overflow-hidden rounded-none bg-[#ece5da]">
         <img
           src={product.image}
           alt={product.imageAlt}
@@ -36,12 +36,14 @@ function AtelierCard({
             {product.badge}
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col border-t border-[#a88952]/50 pt-5">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="line-clamp-2 min-h-[3.6rem] font-serif text-[1.45rem] font-normal leading-[1.15] text-[#1c1917]">
-            {product.name}
+            <Link to={'/atelier/product/' + product.id} className="hover:text-[#a88952]">
+              {product.name}
+            </Link>
           </h3>
           <p className="shrink-0 font-serif text-xl text-[#1c1917]">{formatINR(product.price)}</p>
         </div>

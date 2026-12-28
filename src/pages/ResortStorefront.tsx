@@ -28,7 +28,7 @@ function ResortCard({
   const [size, setSize] = useState('M')
   return (
     <article data-card className="group flex h-full flex-col animate-fade-up" style={{ animationDelay: `${index * 60}ms` }}>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#f1ebe1]">
+      <Link to={'/resort/product/' + product.id} aria-label={'View ' + product.name} className="relative block aspect-[3/4] overflow-hidden rounded-2xl bg-[#f1ebe1]">
         <img
           src={product.image}
           alt={product.imageAlt}
@@ -40,12 +40,14 @@ function ResortCard({
             {product.badge}
           </span>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col px-1 pt-4">
         <div className="flex items-start justify-between gap-3">
           <h3 className="line-clamp-2 min-h-[3.25rem] font-resort text-[1.05rem] font-normal leading-snug text-[#2f3a2f] sm:text-lg">
-            {product.name}
+            <Link to={'/resort/product/' + product.id} className="hover:text-[#c4623d]">
+              {product.name}
+            </Link>
           </h3>
           <p className="shrink-0 pt-0.5 font-resort text-base text-[#2f3a2f] sm:text-lg">{formatINR(product.price)}</p>
         </div>
